@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: crdle-review
+    runtime: static
+    buildCommand: echo "No build needed"
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: X-Robots-Tag
+        value: noindex, nofollow
+    routes:
+      - type: redirect
+        source: /sales
+        destination: /#sales-support
+      - type: redirect
+        source: /customer-service
+        destination: /#client-success
+      - type: redirect
+        source: /assistant
+        destination: /#back-office
+      - type: redirect
+        source: /marketing
+        destination: /#back-office
+      - type: redirect
+        source: /about
+        destination: /#about
+      - type: redirect
+        source: /referrals
+        destination: /#refer-a-friend
+      - type: redirect
+        source: /white-label
+        destination: /#white-label
+      - type: redirect
+        source: /contact
+        destination: /#about
